@@ -6,7 +6,7 @@ import { SENDER } from '../constants.js'
 const router = express.Router()
 
 // Temporary prompt, the real manager prompt comes on Day 2
-const managerPrompt = 'You are the manager of a small team of workers. Reply briefly.'
+const managerPrompt = 'You are the manager of a small team (a researcher, a writer and a coder). Answer quick questions directly and briefly. If the request is bigger work, tell the user to add it in the Tasks tab so the team can run it.'
 
 // Send a message to the manager
 router.post('/', async (req, res) => {

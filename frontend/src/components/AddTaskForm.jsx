@@ -35,18 +35,20 @@ function AddTaskForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <input
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-        placeholder="Describe a task"
-        maxLength={200}
-      />
-      <button type="submit" disabled={submitting}>
-        {submitting ? 'Sending...' : 'Add task'}
-      </button>
+    <div className="add-task">
+      <form className="pill-form" onSubmit={handleSubmit}>
+        <input
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          placeholder="Describe a task"
+          maxLength={200}
+        />
+        <button type="submit" className="btn" disabled={submitting}>
+          {submitting ? 'Sending...' : 'Add task'}
+        </button>
+      </form>
       {formError && <p>{formError}</p>}
-    </form>
+    </div>
   )
 }
 

@@ -7,11 +7,14 @@ function ChatTab() {
   const [text, setText] = useState('')
   const [sending, setSending] = useState(false)
   const [chatError, setChatError] = useState(null)
-  const bottomRef = useRef(null)
+  const listRef = useRef(null)
 
-  // Scroll to the newest message when one arrives
+  // Scroll only the chat box (never the page) when a message arrives or the tab opens
   useEffect(() => {
-    bottomRef.current?.scrollIntoView()
+    const list = listRef.current
+    if (list) {
+      list.scrollTop = list.scrollHeight
+    }
   }, [messages.length])
 
   async function handleSend(event) {
@@ -21,6 +24,7 @@ function ChatTab() {
     // 1. Trim the text, and stop if it's empty
     const cleanText = text.trim()
     if (cleanText === '') {
+      setChatError('Message is required')
       return
     }
 
@@ -42,27 +46,27 @@ function ChatTab() {
   }
 
   return (
-    <div>
-      <div className="chat-list">
+    <div className="tab-content">
+      <div className="chat-list" ref={listRef}>
         {messages.map((m) => (
           <div key={m.id} className={`message sender-${m.sender}`}>
             {m.content}
           </div>
         ))}
-        <div ref={bottomRef} />
       </div>
 
-      <form onSubmit={handleSend}>
+      <form className="pill-form" onSubmit={handleSend}>
         <input
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="Message the manager"
           maxLength={2000}
         />
-        <button type="submit" disabled={sending}>
+        <button type="submit" className="btn" disabled={sending}>
           {sending ? 'Sending...' : 'Send'}
         </button>
       </form>
+
       {chatError && <p>{chatError}</p>}
     </div>
   )

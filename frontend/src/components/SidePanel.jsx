@@ -7,23 +7,25 @@ function SidePanel() {
 
   return (
     <div className="side-panel">
-      <div className="tabs">
-        <button
-          className={activeTab === 'chat' ? 'tab active' : 'tab'}
-          onClick={() => setActiveTab('chat')}
-        >
-          Chat
-        </button>
+      <div className="tabs" data-active={activeTab}>
         <button
           className={activeTab === 'tasks' ? 'tab active' : 'tab'}
           onClick={() => setActiveTab('tasks')}
         >
           Tasks
         </button>
+        <button
+          className={activeTab === 'chat' ? 'tab active' : 'tab'}
+          onClick={() => setActiveTab('chat')}
+        >
+          Chat
+        </button>
       </div>
 
-      {activeTab === 'chat' && <ChatTab />}
-      {activeTab === 'tasks' && <TasksTab />}
+      <div className="panel-body">
+        {activeTab === 'tasks' && <TasksTab />}
+        {activeTab === 'chat' && <ChatTab />}
+      </div>
     </div>
   )
 }
