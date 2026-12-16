@@ -15,15 +15,15 @@ flowchart LR
   UI[React dashboard] -->|add task, chat, poll every 2s| API[Express API]
   API --> DB[(SQLite)]
   API -->|plan task| MGR[Manager]
-  MGR -->|prompt| LLM[LLM API]
+  MGR <-->|prompt and reply| LLM
   MGR -->|validated subtasks| DB
 
   WORKERS[Three worker loops<br/>researcher, writer, coder]
 
   DB -->|claim queued subtask| WORKERS
-  WORKERS -->|prompt| LLM
+  WORKERS <-->|prompt and reply| LLM
   WORKERS -->|review result| VER[Manager review]
-  VER -->|prompt| LLM
+  VER <-->|prompt and reply| LLM
   WORKERS -->|done, retry or failed| DB
   WORKERS -->|all subtasks finished| SUM[Manager summary]
   SUM -->|chat message| DB
