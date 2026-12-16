@@ -12,23 +12,30 @@ It runs on plain LLM API calls. I built the coordination myself (queue, retries,
 
 ```mermaid
 flowchart LR
-  UI[React dashboard] -->|add task, chat, poll every 2s| API[Express API]
-  API --> DB[(SQLite)]
-  API -->|plan task| MGR[Manager]
-  MGR <-->|prompt and reply| LLM
-  MGR -->|validated subtasks| DB
+  UI[React dashboard]
+  API[Express API]
+  DB[(SQLite)]
+  MGR[Manager]
+  WORKERS["Three worker loops<br/>researcher, writer, coder"]
+  REV[Manager review]
+  SUM[Manager summary]
+  LLM[LLM API]
+  REC["Crash recovery<br/>on startup"]
 
-  WORKERS[Three worker loops<br/>researcher, writer, coder]
-
-  DB -->|claim queued subtask| WORKERS
-  WORKERS <-->|prompt and reply| LLM
-  WORKERS -->|review result| VER[Manager review]
-  VER <-->|prompt and reply| LLM
-  WORKERS -->|done, retry or failed| DB
-  WORKERS -->|all subtasks finished| SUM[Manager summary]
-  SUM -->|chat message| DB
-
-  REC[Crash recovery on startup] -->|re-queue unfinished tasks| DB
+  UI -->|"add task or chat"| API
+  API -->|"tasks, agents, chat<br/>polled every 2s"| UI
+  API <-->|"save and read"| DB
+  API -->|"plan task"| MGR
+  MGR <-->|"split into subtasks"| LLM
+  MGR -->|"validated subtasks"| DB
+  DB -->|"claim queued subtask"| WORKERS
+  WORKERS <-->|"do the work"| LLM
+  WORKERS -->|"result"| REV
+  REV <-->|"approve or reject"| LLM
+  REV -->|"done, retry or failed"| DB
+  REV -->|"all subtasks finished"| SUM
+  SUM -->|"chat message"| DB
+  REC -->|"re-queue unfinished tasks"| DB
 ```
 
 1. **Submit.** `POST /tasks` validates the title and saves a parent task as `queued`.
