@@ -18,11 +18,7 @@ flowchart LR
   MGR -->|prompt| LLM[LLM API]
   MGR -->|validated subtasks| DB
 
-  subgraph WORKERS[Three worker loops]
-    W1[Researcher]
-    W2[Writer]
-    W3[Coder]
-  end
+  WORKERS[Three worker loops<br/>researcher, writer, coder]
 
   DB -->|claim queued subtask| WORKERS
   WORKERS -->|prompt| LLM
