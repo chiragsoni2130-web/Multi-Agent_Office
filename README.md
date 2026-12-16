@@ -4,14 +4,18 @@ A small team of AI agents that works like an office. You give the manager a task
 
 It runs on plain LLM API calls. I built the coordination myself (queue, retries, and crash recovery), with no agent frameworks.
 
+## Screenshots
+
+These screenshots were taken in mock mode (`LLM_MODE=mock`), so no real API calls were made. The task output is placeholder text, but the flow, statuses, and failure handling are the real system.
+
 ![Workers running a task](docs/dashboard-working.png)
 *Three workers handling subtasks in parallel.*
 
 ![Work done!](docs/work-done.png)
-*Three workers have successfully completed the tasks.*
+*A completed task with its combined result and the manager's summary.*
 
 ![Failed task](docs/failed-task.png)
-*Three workers were unable to complete the task.*
+*Retries exhausted, with the failure reasons shown.*
 
 ![Chat tab](docs/chat-tab.png)
 *Summary of tasks given by the manager is shown in the chat tab.*
